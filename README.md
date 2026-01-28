@@ -1,3 +1,5 @@
+![logo](logo.jpg)
+
 # JudgeMyCode
 
 Judge My Code is a code judger, just like judge0 (but worse 😛) and everything writen by AI.
