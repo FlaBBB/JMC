@@ -43,12 +43,11 @@ interface ProblemClientProps {
       const response = await fetch("/api/execute", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language, code, input: customInput }),
+        body: JSON.stringify({ language, code, input: customInput, slug: params.slug }),
       })
 
 
       const result = await response.json()
-      console.log(result)
 
       if (result.run) {
         setOutput(result.run.stdout)

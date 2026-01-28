@@ -19,7 +19,22 @@ async function main() {
 };`,
         python: `def twoSum(nums, target):
   # Write your code here
-  pass`
+  pass`,
+        php: `function twoSum($nums, $target) {
+  // Write your code here
+}`,
+        c: `/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+    // Write your code here
+}`,
+        cpp: `class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        // Write your code here
+    }
+};`
       },
       testCases: [
         { input: "[2,7,11,15], 9", output: "[0,1]" },
@@ -27,7 +42,8 @@ async function main() {
         { input: "[3,3], 6", output: "[0,1]" }
       ],
       functionName: "twoSum",
-      reward: "You earned 50 points and a Gold Badge! 🏆"
+      reward: "You earned 50 points and a Gold Badge! 🏆",
+      parameterTypes: ["integer[]", "integer"]
     },
     {
       title: "Reverse String",
@@ -40,14 +56,28 @@ async function main() {
 };`,
         python: `def reverseString(s):
   # Write your code here
-  pass`
+  pass`,
+        php: `<?php
+function reverseString(&$s) {
+  // Write your code here
+}`,
+        c: `void reverseString(char* s, int sSize) {
+    // Write your code here
+}`,
+        cpp: `class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        // Write your code here
+    }
+};`
       },
       testCases: [
         { input: '["h","e","l","l","o"]', output: '["o","l","l","e","h"]' },
         { input: '["H","a","n","n","a","h"]', output: '["h","a","n","n","a","H"]' }
       ],
       functionName: "reverseString",
-      reward: "You earned 30 points! 🌟"
+      reward: "You earned 30 points! 🌟",
+      parameterTypes: ["string[]"]
     }
   ]
 

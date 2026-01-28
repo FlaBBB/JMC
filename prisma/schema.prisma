@@ -85,10 +85,10 @@ model Submission {
   status    String
   output    String?
   createdAt DateTime @default(now())
-  
+
   userId    String
   user      User     @relation(fields: [userId], references: [id])
-  
+
   problemId String
   problem   Problem  @relation(fields: [problemId], references: [id])
 }
