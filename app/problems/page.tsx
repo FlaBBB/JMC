@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma"
+import { signOut } from "@/auth"
 import {
   Table,
   TableBody,
@@ -22,6 +23,14 @@ export default async function ProblemsPage() {
     <div className="container mx-auto py-10">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Problems</h1>
+        <form
+          action={async () => {
+            "use server"
+            await signOut()
+          }}
+        >
+          <Button variant="outline">Logout</Button>
+        </form>
       </div>
       
       <div className="rounded-md border">
