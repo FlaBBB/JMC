@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JudgeMyCode
 
-## Getting Started
+Judge My Code is a code judger, just like judge0 (but worse 😛).
 
-First, run the development server:
+## 🚀 What's this?
 
+It's a digital arena where you can flex your coding muscles. You write the code, we run it in a secure sandbox, and give you instant feedback. We support **JavaScript**, **Python**, **PHP**, **C++**, and **C**. We judge your submissions. Harshly? Maybe. Accurately? Definitely.
+
+## ✨ Cool Stuff
+
+-   **Polyglot**: We speak your language (as long as it's one of the 5 we support).
+-   **Safe & Sound**: We use [Piston](https://github.com/engineer-man/piston) so you can't break our server (nice try).
+-   **Instant Gratification**: Get feedback faster than your ex replies.
+-   **Fancy Editor**: We got Monaco Editor, so you feel like a pro.
+-   **Modern Tech**: Built with the shiny new Next.js 16, Tailwind v4, and other cool buzzwords.
+
+## 🛠️ The Stack
+
+-   **The Brains**: Next.js 16 (App Router) & TypeScript
+-   **The Brawn**: PostgreSQL & Prisma
+-   **The Bouncer**: NextAuth.js v5
+-   **The Look**: Tailwind CSS v4
+-   **The Speed**: Bun
+-   **The Box**: Docker
+
+## 🏃‍♂️ How to Run It
+
+You want to run this locally? Cool. Here's how.
+
+### Prerequisites
+You need **Bun**, **Docker**, and **PostgreSQL**. You know the drill.
+
+### Let's Go
+
+1.  **Clone it**:
+    ```bash
+    git clone https://github.com/yourusername/judgemycode.git
+    cd judgemycode
+    ```
+
+2.  **Install stuff**:
+    ```bash
+    bun install
+    ```
+
+3.  **Secrets**:
+    Make a `.env` file. Don't share it.
+    ```env
+    DATABASE_URL="postgresql://user:password@localhost:5432/judgemycode?schema=public"
+    AUTH_SECRET="shhhhh-its-a-secret"
+    ```
+
+4.  **Database Magic**:
+    ```bash
+    bun run prisma migrate dev --name init
+    bun run prisma db seed
+    ```
+
+5.  **Blast Off**:
+    ```bash
+    bun run dev
+    ```
+    Go to `http://localhost:3000`.
+
+### Or just use Docker
+If you're lazy (efficient), just do this:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker-compose up -d --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📂 Where is everything?
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+-   `app/`: The main stuff.
+-   `components/`: Lego blocks.
+-   `lib/`: Helper elves.
+-   `prisma/`: Database blueprints.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT. Do whatever you want.
