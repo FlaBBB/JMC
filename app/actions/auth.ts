@@ -67,7 +67,12 @@ export async function register(prevState: RegisterState, formData: FormData): Pr
 
 export async function authenticate(prevState: string | undefined, formData: FormData) {
   try {
-    await signIn("credentials", Object.fromEntries(formData))
+    const data = Object.fromEntries(formData)
+    await signIn("credentials", { 
+      email: data.email, 
+      password: data.password,
+      redirectTo: "/problems" 
+    })
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.type) {
