@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: judgemycode-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/judgemycode?schema=public
+      - NEXTAUTH_SECRET=changeme
+      - NEXTAUTH_URL=http://localhost:3000
+    depends_on:
+      - db
+    networks:
+      - judgemycode-network
+
+  db:
+    container_name: judgemycode-db
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: judgemycode
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - judgemycode-network
+
+volumes:
+  db_data:
+
+networks:
+  judgemycode-network:
+    driver: bridge
